@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1F6FBF">
+<title>رحلة المستكشف في خريطة الوطن العربي</title>
+<link rel="icon" href="assets/images/compass.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Shared SVG shapes (country geometry) – filled by game.js from js/map-data.js -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="mapdefs"></defs></svg>
+
+<div id="app">
+
+  <!-- ============ TOP BAR ============ -->
+  <header id="topbar">
+    <button id="brand" type="button" title="الصفحة الرئيسية" aria-label="الصفحة الرئيسية"><span class="home-ic">🏠</span><span class="bn">رحلة المستكشف</span></button>
+    <nav id="stepper" aria-label="مراحل اللعبة"></nav>
+    <div class="tools">
+      <div class="pill" id="scorePill" title="نقاطك" hidden>⭐ <span id="score">٠</span> <small>نقطة</small></div>
+      <button class="pill medal-pill locked" id="medalPill" type="button" hidden title="الوسام"></button>
+      <button class="tb-btn wide" id="btnNewGame" type="button" hidden title="لعبة جديدة بلا نقاط" aria-label="لعبة جديدة"><span class="ic">🔁</span><span class="lbl">لعبة جديدة</span></button>
+      <button class="tb-btn wide" id="btnRestart" type="button" title="إعادة هذه المرحلة" aria-label="إعادة هذه المرحلة"><span class="ic">↻</span><span class="lbl">إعادة المرحلة</span></button>
+      <button class="tb-btn" id="btnSound" type="button" title="تشغيل / إيقاف الصوت" aria-label="الصوت">🔊</button>
+    </div>
+  </header>
+
+  <main id="stage">
+
+    <!-- ============ SCENE 1 : WELCOME ============ -->
+    <section class="scene" id="scene1">
+      <div class="bunting" id="bunting" aria-hidden="true"></div>
+      <div class="welcome">
+        <div class="txt">
+          <p class="title-en">Arab World Map Explorer</p>
+          <h1 class="title-ar">رحلة المستكشف<em>في خريطة الوطن العربي</em></h1>
+          <div class="welcome-msg">
+            <p class="hello" id="helloLine">أهلاً بك أيها المستكشف الصغير! 🧭 سنتعرّف معاً على الدول العربية والمسطحات المائية المجاورة لها.</p>
+            <div class="how">
+              <div class="how-col learn"><h3><b>١</b> أتعلّم</h3><p>أتعرّف على الجناحين، وبلاد الشام، والخليج العربي، والدول، والبحار.</p></div>
+              <div class="how-col play"><h3><b>٢</b> ألعب</h3><p>أسحب الأسماء إلى أماكنها على الخريطة وأجمع النجوم ⭐</p></div>
+              <div class="how-col res"><h3><b>٣</b> أرى نتيجتي</h3><p>أعرف ما أتقنته وما أحتاج أن أراجعه.</p></div>
+            </div>
+          </div>
+          <div class="login" id="loginBox">
+            <label for="nameInput">ما اسمك أيها المستكشف؟</label>
+            <form class="login-row" id="loginForm" autocomplete="off">
+              <input id="nameInput" type="text" maxlength="20" placeholder="اكتب اسمك هنا" aria-label="اسم الطالب" enterkeyhint="go">
+              <button class="btn green" id="btnLogin" type="submit">دخول ✔</button>
+            </form>
+            <p class="login-err" id="loginErr" hidden>اكتب اسمك أولاً لنبدأ 🙂</p>
+            <div class="prev-users" id="prevUsers"></div>
+          </div>
+          <div id="startBox" hidden>
+            <div class="welcome-actions">
+              <button class="btn big glow" id="btnStart" type="button">ابدأ بالتعلّم 📘</button>
+              <button class="btn blue big" id="btnPlayNow" type="button">ألعب مباشرة 🎮</button>
+            </div>
+            <div class="welcome-actions second">
+              <button class="btn light" id="btnContinue" type="button" hidden>▶ متابعة رحلتي</button>
+              <button class="btn warn" id="btnNew" type="button" hidden>🔁 ابدأ من جديد</button>
+              <button class="btn light" id="btnSwitch" type="button">👤 تغيير الاسم</button>
+            </div>
+          </div>
+        </div>
+        <div class="art">
+          <img class="boy" src="assets/images/boy_jump.png" alt="مستكشف صغير سعيد">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCENES 2-6 (content built by game.js) ============ -->
+    <section class="scene scene-sky" id="scene2"><div class="game-grid"><div class="map-slot" id="slot2"></div><aside class="panel" id="panel2"></aside></div></section>
+    <section class="scene scene-sky" id="scene7"><div class="game-grid"><div class="map-slot" id="slot7"></div><aside class="panel" id="panel7"></aside></div></section>
+    <section class="scene scene-sky" id="scene3"><div class="game-grid"><div class="map-slot" id="slot3"></div><aside class="panel" id="panel3"></aside></div></section>
+    <section class="scene scene-sky" id="scene8"><div class="game-grid"><div class="map-slot" id="slot8"></div><aside class="panel" id="panel8"></aside></div></section>
+    <section class="scene scene-sky" id="scene4"><div class="game-grid"><div class="map-slot" id="slot4"></div><aside class="panel" id="panel4"></aside></div></section>
+    <section class="scene scene-sky" id="scene5"><div class="game-grid"><div class="map-slot" id="slot5"></div><aside class="panel" id="panel5"></aside></div></section>
+    <section class="scene scene-sky" id="scene6"><div class="game-grid"><div class="map-slot" id="slot6"></div><aside class="panel" id="panel6"></aside></div></section>
+
+  </main>
+</div>
+
+<!-- Explorer's notebook (progress + review of mistakes) -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card" id="modalCard"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/map-data.js"></script>
+<script src="js/map-view.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
